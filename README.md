@@ -4,6 +4,7 @@ A Python script that parses SSH authentication logs, counts failed logins per IP
 
 ## How it works
 - Reads a log file line by line
+- Raises a high-priority alert when an IP with many failed logins later logs in successfully
 - Uses a regular expression to extract the username and source IP from failed login entries
 - Counts attempts per IP and per username
 - Flags any IP at or above a configurable threshold
@@ -18,7 +19,5 @@ Includes a flagged IP with 7 failed attempts across several usernames in 18 seco
 - sample.log contains made-up data using reserved documentation IP addresses
 - Only analyze logs from systems you own or are authorized to review
 
-## Ideas for next versions
-- Detect a successful login that follows many failures from the same IP
-- Output a CSV report
-- Add time-window detection (for example, 5 failures within 1 minute)
+
+
